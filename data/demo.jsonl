@@ -1,0 +1,41 @@
+{"id": "evt-001", "timestamp": "2026-01-01T00:00:00+00:00", "event_id": 4625, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10"}
+{"id": "evt-002", "timestamp": "2026-01-01T00:01:00+00:00", "event_id": 4625, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10"}
+{"id": "evt-003", "timestamp": "2026-01-01T00:02:00+00:00", "event_id": 4625, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10"}
+{"id": "evt-004", "timestamp": "2026-01-01T00:03:00+00:00", "event_id": 4625, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10"}
+{"id": "evt-005", "timestamp": "2026-01-01T00:04:00+00:00", "event_id": 4625, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10"}
+{"id": "evt-006", "timestamp": "2026-01-01T00:05:00+00:00", "event_id": 4624, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10"}
+{"id": "evt-007", "timestamp": "2026-01-01T00:07:00+00:00", "event_id": 4688, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10", "command_line": "powershell.exe -EncodedCommand DEMO_PLACEHOLDER"}
+{"id": "evt-008", "timestamp": "2026-01-01T00:09:00+00:00", "event_id": 4728, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10", "privileged": true}
+{"id": "evt-009", "timestamp": "2026-01-01T00:10:00+00:00", "event_id": 1102, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10"}
+{"id": "evt-010", "timestamp": "2026-01-01T00:12:00+00:00", "event_id": 4624, "user": "normal-12", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-011", "timestamp": "2026-01-01T00:13:00+00:00", "event_id": 4624, "user": "normal-13", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-012", "timestamp": "2026-01-01T00:14:00+00:00", "event_id": 4624, "user": "normal-14", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-013", "timestamp": "2026-01-01T00:15:00+00:00", "event_id": 4624, "user": "normal-15", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-014", "timestamp": "2026-01-01T00:16:00+00:00", "event_id": 4624, "user": "normal-16", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-015", "timestamp": "2026-01-01T00:17:00+00:00", "event_id": 4624, "user": "normal-17", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-016", "timestamp": "2026-01-01T00:18:00+00:00", "event_id": 4624, "user": "normal-18", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-017", "timestamp": "2026-01-01T00:19:00+00:00", "event_id": 4624, "user": "normal-19", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-018", "timestamp": "2026-01-01T00:20:00+00:00", "event_id": 4624, "user": "normal-20", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-019", "timestamp": "2026-01-01T00:21:00+00:00", "event_id": 4624, "user": "normal-21", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-020", "timestamp": "2026-01-01T00:22:00+00:00", "event_id": 4624, "user": "normal-22", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-021", "timestamp": "2026-01-01T00:23:00+00:00", "event_id": 4624, "user": "normal-23", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-022", "timestamp": "2026-01-01T00:24:00+00:00", "event_id": 4624, "user": "normal-24", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-023", "timestamp": "2026-01-01T00:25:00+00:00", "event_id": 4624, "user": "normal-25", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-024", "timestamp": "2026-01-01T00:26:00+00:00", "event_id": 4624, "user": "normal-26", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-025", "timestamp": "2026-01-01T00:27:00+00:00", "event_id": 4624, "user": "normal-27", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-026", "timestamp": "2026-01-01T00:28:00+00:00", "event_id": 4624, "user": "normal-28", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-027", "timestamp": "2026-01-01T00:29:00+00:00", "event_id": 4624, "user": "normal-29", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-028", "timestamp": "2026-01-01T00:30:00+00:00", "event_id": 4624, "user": "normal-30", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-029", "timestamp": "2026-01-01T00:31:00+00:00", "event_id": 4624, "user": "normal-31", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-030", "timestamp": "2026-01-01T00:32:00+00:00", "event_id": 4624, "user": "normal-32", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-031", "timestamp": "2026-01-01T00:33:00+00:00", "event_id": 4624, "user": "normal-33", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-032", "timestamp": "2026-01-01T00:34:00+00:00", "event_id": 4624, "user": "normal-34", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-033", "timestamp": "2026-01-01T00:35:00+00:00", "event_id": 4624, "user": "normal-35", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-034", "timestamp": "2026-01-01T00:36:00+00:00", "event_id": 4624, "user": "normal-36", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-035", "timestamp": "2026-01-01T00:37:00+00:00", "event_id": 4624, "user": "normal-37", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-036", "timestamp": "2026-01-01T00:38:00+00:00", "event_id": 4624, "user": "normal-38", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-037", "timestamp": "2026-01-01T00:39:00+00:00", "event_id": 4624, "user": "normal-39", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-038", "timestamp": "2026-01-01T00:40:00+00:00", "event_id": 4624, "user": "normal-40", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-039", "timestamp": "2026-01-01T00:41:00+00:00", "event_id": 4624, "user": "normal-41", "host": "lab-windows", "source_ip": "198.51.100.2"}
+{"id": "evt-040", "timestamp": "2026-01-01T00:43:00+00:00", "event_id": 4688, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10", "command_line": "powershell.exe Get-Date"}
+{"id": "evt-041", "timestamp": "2026-01-01T00:44:00+00:00", "event_id": 4728, "user": "demo-user", "host": "lab-windows", "source_ip": "192.0.2.10", "privileged": false}
