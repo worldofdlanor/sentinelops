@@ -1,0 +1,792 @@
+{
+  "full": {
+    "report": {
+      "dataset": "a04c8be6c9ea8a58fd227e226b144207de81369800e5d6369cf107c60a70a8ef",
+      "label": "Full investigation shift",
+      "events": 41,
+      "alerts": [
+        {
+          "rule": "AUTH-001",
+          "title": "Repeated authentication failures",
+          "technique": "T1110",
+          "severity": "medium",
+          "event_id": "evt-005",
+          "timestamp": "2026-01-01T00:04:00+00:00",
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10",
+          "key": "2b3b310bfea9b6ca327e503a",
+          "guidance": "Compare failures against expected source addresses and password changes.",
+          "state": "new",
+          "note": ""
+        },
+        {
+          "rule": "AUTH-002",
+          "title": "Success after repeated failures",
+          "technique": "T1110",
+          "severity": "high",
+          "event_id": "evt-006",
+          "timestamp": "2026-01-01T00:05:00+00:00",
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10",
+          "key": "34531b120d7bfbf0bf0a2195",
+          "guidance": "Correlate failures and the successful sign-in. Verify source and account owner.",
+          "state": "new",
+          "note": ""
+        },
+        {
+          "rule": "PROC-001",
+          "title": "Encoded PowerShell execution",
+          "technique": "T1059.001",
+          "severity": "high",
+          "event_id": "evt-007",
+          "timestamp": "2026-01-01T00:07:00+00:00",
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10",
+          "key": "cfffebe37c3180a7bfec0dea",
+          "guidance": "Review the command line and approved administrative activity.",
+          "state": "new",
+          "note": ""
+        },
+        {
+          "rule": "IAM-001",
+          "title": "Privileged group membership change",
+          "technique": "T1098",
+          "severity": "high",
+          "event_id": "evt-008",
+          "timestamp": "2026-01-01T00:09:00+00:00",
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10",
+          "key": "e5c883b65b5312b69fd8877d",
+          "guidance": "Verify the change ticket and intended group membership.",
+          "state": "new",
+          "note": ""
+        },
+        {
+          "rule": "LOG-001",
+          "title": "Audit log cleared",
+          "technique": "T1070.001",
+          "severity": "high",
+          "event_id": "evt-009",
+          "timestamp": "2026-01-01T00:10:00+00:00",
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10",
+          "key": "9e087a8250a40d6a62471ca6",
+          "guidance": "Confirm scheduled maintenance and preserve available evidence.",
+          "state": "new",
+          "note": ""
+        }
+      ],
+      "event_types": {
+        "4625": 5,
+        "4624": 31,
+        "4688": 2,
+        "4728": 2,
+        "1102": 1
+      },
+      "rules": [
+        {
+          "id": "AUTH-001",
+          "title": "Repeated authentication failures",
+          "technique": "T1110"
+        },
+        {
+          "id": "AUTH-002",
+          "title": "Success after repeated failures",
+          "technique": "T1110"
+        },
+        {
+          "id": "PROC-001",
+          "title": "Encoded PowerShell execution",
+          "technique": "T1059.001"
+        },
+        {
+          "id": "IAM-001",
+          "title": "Privileged group membership change",
+          "technique": "T1098"
+        },
+        {
+          "id": "LOG-001",
+          "title": "Audit log cleared",
+          "technique": "T1070.001"
+        }
+      ]
+    },
+    "evidence": {
+      "2b3b310bfea9b6ca327e503a": {
+        "trigger": {
+          "id": "evt-005",
+          "timestamp": "2026-01-01T00:04:00+00:00",
+          "event_id": 4625,
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10"
+        },
+        "related": [
+          {
+            "id": "evt-001",
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-002",
+            "timestamp": "2026-01-01T00:01:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-003",
+            "timestamp": "2026-01-01T00:02:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-004",
+            "timestamp": "2026-01-01T00:03:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-005",
+            "timestamp": "2026-01-01T00:04:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-006",
+            "timestamp": "2026-01-01T00:05:00+00:00",
+            "event_id": 4624,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-007",
+            "timestamp": "2026-01-01T00:07:00+00:00",
+            "event_id": 4688,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "command_line": "powershell.exe -EncodedCommand DEMO_PLACEHOLDER"
+          },
+          {
+            "id": "evt-008",
+            "timestamp": "2026-01-01T00:09:00+00:00",
+            "event_id": 4728,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "privileged": true
+          },
+          {
+            "id": "evt-009",
+            "timestamp": "2026-01-01T00:10:00+00:00",
+            "event_id": 1102,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          }
+        ],
+        "count": 9
+      },
+      "34531b120d7bfbf0bf0a2195": {
+        "trigger": {
+          "id": "evt-006",
+          "timestamp": "2026-01-01T00:05:00+00:00",
+          "event_id": 4624,
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10"
+        },
+        "related": [
+          {
+            "id": "evt-001",
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-002",
+            "timestamp": "2026-01-01T00:01:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-003",
+            "timestamp": "2026-01-01T00:02:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-004",
+            "timestamp": "2026-01-01T00:03:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-005",
+            "timestamp": "2026-01-01T00:04:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-006",
+            "timestamp": "2026-01-01T00:05:00+00:00",
+            "event_id": 4624,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-007",
+            "timestamp": "2026-01-01T00:07:00+00:00",
+            "event_id": 4688,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "command_line": "powershell.exe -EncodedCommand DEMO_PLACEHOLDER"
+          },
+          {
+            "id": "evt-008",
+            "timestamp": "2026-01-01T00:09:00+00:00",
+            "event_id": 4728,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "privileged": true
+          },
+          {
+            "id": "evt-009",
+            "timestamp": "2026-01-01T00:10:00+00:00",
+            "event_id": 1102,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          }
+        ],
+        "count": 9
+      },
+      "cfffebe37c3180a7bfec0dea": {
+        "trigger": {
+          "id": "evt-007",
+          "timestamp": "2026-01-01T00:07:00+00:00",
+          "event_id": 4688,
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10",
+          "command_line": "powershell.exe -EncodedCommand DEMO_PLACEHOLDER"
+        },
+        "related": [
+          {
+            "id": "evt-001",
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-002",
+            "timestamp": "2026-01-01T00:01:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-003",
+            "timestamp": "2026-01-01T00:02:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-004",
+            "timestamp": "2026-01-01T00:03:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-005",
+            "timestamp": "2026-01-01T00:04:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-006",
+            "timestamp": "2026-01-01T00:05:00+00:00",
+            "event_id": 4624,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-007",
+            "timestamp": "2026-01-01T00:07:00+00:00",
+            "event_id": 4688,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "command_line": "powershell.exe -EncodedCommand DEMO_PLACEHOLDER"
+          },
+          {
+            "id": "evt-008",
+            "timestamp": "2026-01-01T00:09:00+00:00",
+            "event_id": 4728,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "privileged": true
+          },
+          {
+            "id": "evt-009",
+            "timestamp": "2026-01-01T00:10:00+00:00",
+            "event_id": 1102,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          }
+        ],
+        "count": 9
+      },
+      "e5c883b65b5312b69fd8877d": {
+        "trigger": {
+          "id": "evt-008",
+          "timestamp": "2026-01-01T00:09:00+00:00",
+          "event_id": 4728,
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10",
+          "privileged": true
+        },
+        "related": [
+          {
+            "id": "evt-001",
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-002",
+            "timestamp": "2026-01-01T00:01:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-003",
+            "timestamp": "2026-01-01T00:02:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-004",
+            "timestamp": "2026-01-01T00:03:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-005",
+            "timestamp": "2026-01-01T00:04:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-006",
+            "timestamp": "2026-01-01T00:05:00+00:00",
+            "event_id": 4624,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-007",
+            "timestamp": "2026-01-01T00:07:00+00:00",
+            "event_id": 4688,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "command_line": "powershell.exe -EncodedCommand DEMO_PLACEHOLDER"
+          },
+          {
+            "id": "evt-008",
+            "timestamp": "2026-01-01T00:09:00+00:00",
+            "event_id": 4728,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "privileged": true
+          },
+          {
+            "id": "evt-009",
+            "timestamp": "2026-01-01T00:10:00+00:00",
+            "event_id": 1102,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          }
+        ],
+        "count": 9
+      },
+      "9e087a8250a40d6a62471ca6": {
+        "trigger": {
+          "id": "evt-009",
+          "timestamp": "2026-01-01T00:10:00+00:00",
+          "event_id": 1102,
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10"
+        },
+        "related": [
+          {
+            "id": "evt-001",
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-002",
+            "timestamp": "2026-01-01T00:01:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-003",
+            "timestamp": "2026-01-01T00:02:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-004",
+            "timestamp": "2026-01-01T00:03:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-005",
+            "timestamp": "2026-01-01T00:04:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-006",
+            "timestamp": "2026-01-01T00:05:00+00:00",
+            "event_id": 4624,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-007",
+            "timestamp": "2026-01-01T00:07:00+00:00",
+            "event_id": 4688,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "command_line": "powershell.exe -EncodedCommand DEMO_PLACEHOLDER"
+          },
+          {
+            "id": "evt-008",
+            "timestamp": "2026-01-01T00:09:00+00:00",
+            "event_id": 4728,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10",
+            "privileged": true
+          },
+          {
+            "id": "evt-009",
+            "timestamp": "2026-01-01T00:10:00+00:00",
+            "event_id": 1102,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          }
+        ],
+        "count": 9
+      }
+    }
+  },
+  "auth": {
+    "report": {
+      "dataset": "125cc220dcbd617a66117fbee31052bc06597fe883205c9ccb735c957305b8e9",
+      "label": "Authentication investigation",
+      "events": 36,
+      "alerts": [
+        {
+          "rule": "AUTH-001",
+          "title": "Repeated authentication failures",
+          "technique": "T1110",
+          "severity": "medium",
+          "event_id": "evt-005",
+          "timestamp": "2026-01-01T00:04:00+00:00",
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10",
+          "key": "2b3b310bfea9b6ca327e503a",
+          "guidance": "Compare failures against expected source addresses and password changes.",
+          "state": "new",
+          "note": ""
+        },
+        {
+          "rule": "AUTH-002",
+          "title": "Success after repeated failures",
+          "technique": "T1110",
+          "severity": "high",
+          "event_id": "evt-006",
+          "timestamp": "2026-01-01T00:05:00+00:00",
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10",
+          "key": "34531b120d7bfbf0bf0a2195",
+          "guidance": "Correlate failures and the successful sign-in. Verify source and account owner.",
+          "state": "new",
+          "note": ""
+        }
+      ],
+      "event_types": {
+        "4625": 5,
+        "4624": 31
+      },
+      "rules": [
+        {
+          "id": "AUTH-001",
+          "title": "Repeated authentication failures",
+          "technique": "T1110"
+        },
+        {
+          "id": "AUTH-002",
+          "title": "Success after repeated failures",
+          "technique": "T1110"
+        },
+        {
+          "id": "PROC-001",
+          "title": "Encoded PowerShell execution",
+          "technique": "T1059.001"
+        },
+        {
+          "id": "IAM-001",
+          "title": "Privileged group membership change",
+          "technique": "T1098"
+        },
+        {
+          "id": "LOG-001",
+          "title": "Audit log cleared",
+          "technique": "T1070.001"
+        }
+      ]
+    },
+    "evidence": {
+      "2b3b310bfea9b6ca327e503a": {
+        "trigger": {
+          "id": "evt-005",
+          "timestamp": "2026-01-01T00:04:00+00:00",
+          "event_id": 4625,
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10"
+        },
+        "related": [
+          {
+            "id": "evt-001",
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-002",
+            "timestamp": "2026-01-01T00:01:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-003",
+            "timestamp": "2026-01-01T00:02:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-004",
+            "timestamp": "2026-01-01T00:03:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-005",
+            "timestamp": "2026-01-01T00:04:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-006",
+            "timestamp": "2026-01-01T00:05:00+00:00",
+            "event_id": 4624,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          }
+        ],
+        "count": 6
+      },
+      "34531b120d7bfbf0bf0a2195": {
+        "trigger": {
+          "id": "evt-006",
+          "timestamp": "2026-01-01T00:05:00+00:00",
+          "event_id": 4624,
+          "user": "demo-user",
+          "host": "lab-windows",
+          "source_ip": "192.0.2.10"
+        },
+        "related": [
+          {
+            "id": "evt-001",
+            "timestamp": "2026-01-01T00:00:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-002",
+            "timestamp": "2026-01-01T00:01:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-003",
+            "timestamp": "2026-01-01T00:02:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-004",
+            "timestamp": "2026-01-01T00:03:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-005",
+            "timestamp": "2026-01-01T00:04:00+00:00",
+            "event_id": 4625,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          },
+          {
+            "id": "evt-006",
+            "timestamp": "2026-01-01T00:05:00+00:00",
+            "event_id": 4624,
+            "user": "demo-user",
+            "host": "lab-windows",
+            "source_ip": "192.0.2.10"
+          }
+        ],
+        "count": 6
+      }
+    }
+  },
+  "clean": {
+    "report": {
+      "dataset": "c201d3f21ff03a3950096bf1d5e8e464344c854026f1166cbe0300c539b3b6c5",
+      "label": "Routine sign-ins",
+      "events": 30,
+      "alerts": [],
+      "event_types": {
+        "4624": 30
+      },
+      "rules": [
+        {
+          "id": "AUTH-001",
+          "title": "Repeated authentication failures",
+          "technique": "T1110"
+        },
+        {
+          "id": "AUTH-002",
+          "title": "Success after repeated failures",
+          "technique": "T1110"
+        },
+        {
+          "id": "PROC-001",
+          "title": "Encoded PowerShell execution",
+          "technique": "T1059.001"
+        },
+        {
+          "id": "IAM-001",
+          "title": "Privileged group membership change",
+          "technique": "T1098"
+        },
+        {
+          "id": "LOG-001",
+          "title": "Audit log cleared",
+          "technique": "T1070.001"
+        }
+      ]
+    },
+    "evidence": {}
+  }
+}

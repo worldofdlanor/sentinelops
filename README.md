@@ -73,3 +73,7 @@ Development note: AI-assisted implementation. Results are reproducible using the
 Run `python workbench.py` and open http://127.0.0.1:8765. The browser interface supports severity and disposition filtering, evidence correlation, JSONL imports, analyst notes and JSON report exports. Dispositions are stored locally in SQLite and keyed by dataset fingerprint and rule match. Resolving an alert requires a note. Use synthetic or authorized data only. The server is single-user and loopback-only, not a public deployment. No live AI or cloud integration yet.
 
 Run `python -m unittest -v` to reproduce the 13 passing local tests, including the HTTP and case persistence tests.
+
+## Browser demonstration
+
+[Open the public investigation desk](https://worldofdlanor.github.io/sentinelops/). The static edition loads three synthetic scenarios built by the Python detection engine using `python build_public_demo.py`. It supports evidence review, filtering, session-only dispositions and report export. It does not expose a Python server, accept uploads, or persist case notes. Use the local edition for authorized JSONL imports and SQLite storage.
