@@ -1,0 +1,79 @@
+"""SentinelOps: offline, synthetic SOC detection lab."""
+import argparse
+import collections
+import datetime as dt
+import json
+from pathlib import Path
+
+RULES = {
+    "AUTH-001": ("Repeated authentication failures", "T1110", "medium"),
+    "AUTH-002": ("Success after repeated failures", "T1110", "high"),
+    "PROC-001": ("Encoded PowerShell execution", "T1059.001", "high"),
+    "IAM-001": ("Privileged group membership change", "T1098", "high"),
+    "LOG-001": ("Audit log cleared", "T1070.001", "high"),
+}
+
+def detect(events):
+    failures = collections.defaultdict(collections.deque)
+    alerts = []
+    seen = set()
+    def emit(rule, event):
+        key = (rule, event["id"])
+        if key not in seen:
+            seen.add(key)
+            name, technique, severity = RULES[rule]
+            alerts.append({"rule": rule, "title": name, "technique": technique,
+                           "severity": severity, "event_id": event["id"],
+                           "timestamp": event["timestamp"], "user": event.get("user", ""),
+                           "host": event.get("host", ""), "source_ip": event.get("source_ip", "")})
+    for e in sorted(events, key=lambda x: dt.datetime.fromisoformat(x["timestamp"])):
+        now = dt.datetime.fromisoformat(e["timestamp"])
+        key = (e.get("user"), e.get("source_ip"))
+        q = failures[key]
+        while q and now - q[0] > dt.timedelta(minutes=10):
+            q.popleft()
+        code = e.get("event_id")
+        if code == 4625:
+            q.append(now)
+            if len(q) == 5:
+                emit("AUTH-001", e)
+        elif code == 4624:
+            if len(q) >= 5:
+                emit("AUTH-002", e)
+            q.clear()
+        elif code == 4688:
+            cmd = e.get("command_line", "").lower()
+            if ("powershell" in cmd or "pwsh" in cmd) and any(x in cmd.split() for x in ("-enc", "-encodedcommand", "-e")):
+                emit("PROC-001", e)
+        elif code in (4728, 4732, 4756) and e.get("privileged", False):
+            emit("IAM-001", e)
+        elif code == 1102:
+            emit("LOG-001", e)
+    return alerts
+
+def load_events(path):
+    events = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+    ids = set()
+    for e in events:
+        if not isinstance(e, dict) or not {"id","timestamp","event_id"} <= e.keys():
+            raise ValueError("Each event requires id, timestamp and event_id")
+        stamp = dt.datetime.fromisoformat(e["timestamp"])
+        if stamp.tzinfo is None or e["id"] in ids:
+            raise ValueError("Events require timezone-aware timestamps and unique IDs")
+        ids.add(e["id"])
+    return events
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("input")
+    p.add_argument("--output", default="report.json")
+    args = p.parse_args()
+    events = load_events(args.input)
+    alerts = detect(events)
+    report = {"dataset": "synthetic lab", "events": len(events), "alerts": alerts,
+              "by_severity": dict(collections.Counter(a["severity"] for a in alerts)),
+              "by_rule": dict(collections.Counter(a["rule"] for a in alerts))}
+    Path(args.output).write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
+    print(f'Analyzed {len(events)} events; generated {len(alerts)} alerts.')
+if __name__ == "__main__":
+    main()
