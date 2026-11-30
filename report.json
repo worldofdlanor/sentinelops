@@ -1,0 +1,72 @@
+{
+  "dataset": "synthetic lab",
+  "events": 41,
+  "alerts": [
+    {
+      "rule": "AUTH-001",
+      "title": "Repeated authentication failures",
+      "technique": "T1110",
+      "severity": "medium",
+      "event_id": "evt-005",
+      "timestamp": "2026-01-01T00:04:00+00:00",
+      "user": "demo-user",
+      "host": "lab-windows",
+      "source_ip": "192.0.2.10"
+    },
+    {
+      "rule": "AUTH-002",
+      "title": "Success after repeated failures",
+      "technique": "T1110",
+      "severity": "high",
+      "event_id": "evt-006",
+      "timestamp": "2026-01-01T00:05:00+00:00",
+      "user": "demo-user",
+      "host": "lab-windows",
+      "source_ip": "192.0.2.10"
+    },
+    {
+      "rule": "PROC-001",
+      "title": "Encoded PowerShell execution",
+      "technique": "T1059.001",
+      "severity": "high",
+      "event_id": "evt-007",
+      "timestamp": "2026-01-01T00:07:00+00:00",
+      "user": "demo-user",
+      "host": "lab-windows",
+      "source_ip": "192.0.2.10"
+    },
+    {
+      "rule": "IAM-001",
+      "title": "Privileged group membership change",
+      "technique": "T1098",
+      "severity": "high",
+      "event_id": "evt-008",
+      "timestamp": "2026-01-01T00:09:00+00:00",
+      "user": "demo-user",
+      "host": "lab-windows",
+      "source_ip": "192.0.2.10"
+    },
+    {
+      "rule": "LOG-001",
+      "title": "Audit log cleared",
+      "technique": "T1070.001",
+      "severity": "high",
+      "event_id": "evt-009",
+      "timestamp": "2026-01-01T00:10:00+00:00",
+      "user": "demo-user",
+      "host": "lab-windows",
+      "source_ip": "192.0.2.10"
+    }
+  ],
+  "by_severity": {
+    "medium": 1,
+    "high": 4
+  },
+  "by_rule": {
+    "AUTH-001": 1,
+    "AUTH-002": 1,
+    "PROC-001": 1,
+    "IAM-001": 1,
+    "LOG-001": 1
+  }
+}
