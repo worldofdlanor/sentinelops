@@ -1,0 +1,4 @@
+// Draft query; validate event ingestion and workspace schema.
+SecurityEvent
+| where EventID == 1102
+| project TimeGenerated, Computer, Account, EventID
