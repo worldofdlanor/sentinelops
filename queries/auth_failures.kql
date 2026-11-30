@@ -1,0 +1,6 @@
+// Draft Microsoft Sentinel query; validate against your workspace schema.
+SecurityEvent
+| where EventID == 4625
+| summarize Failures=count() by Account, IpAddress, bin(TimeGenerated, 10m)
+| where Failures >= 5
+// Fixed bins differ from the rolling window in the Python lab.
