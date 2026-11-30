@@ -64,6 +64,12 @@ The `queries/` directory contains example KQL for adaptation to Microsoft Sentin
 
 ## Limitations and roadmap
 
-This is a local educational prototype, not a production SIEM. It has no live connectors, persistence, deduplication across executions, or enterprise-scale performance validation. Real telemetry requires schema normalization, tuning and authorization. Future work: additional detections, separate incident cases, dashboard and validated Sentinel deployment.
+This is a local educational prototype, not a production SIEM. It has no live connectors, cross-run alert deduplication or enterprise-scale performance validation. Case dispositions persist in the local desk. Real telemetry requires schema normalization, tuning and authorization. Future work: additional detections, additional incident scenarios and validated Sentinel deployment.
 
 Development note: AI-assisted implementation. Results are reproducible using the commands above.
+
+## Investigation desk
+
+Run `python workbench.py` and open http://127.0.0.1:8765. The browser interface supports severity and disposition filtering, evidence correlation, JSONL imports, analyst notes and JSON report exports. Dispositions are stored locally in SQLite and keyed by dataset fingerprint and rule match. Resolving an alert requires a note. Use synthetic or authorized data only. The server is single-user and loopback-only, not a public deployment. No live AI or cloud integration yet.
+
+Run `python -m unittest -v` to reproduce the 13 passing local tests, including the HTTP and case persistence tests.
