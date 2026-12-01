@@ -28,11 +28,17 @@ def detect(events):
                            "host": event.get("host", ""), "source_ip": event.get("source_ip", "")})
     for e in sorted(events, key=lambda x: dt.datetime.fromisoformat(x["timestamp"])):
         now = dt.datetime.fromisoformat(e["timestamp"])
-        key = (e.get("user"), e.get("source_ip"))
-        q = failures[key]
-        while q and now - q[0] > dt.timedelta(minutes=10):
-            q.popleft()
         code = e.get("event_id")
+        if code in (4624, 4625):
+            user = e.get("user")
+            ip = e.get("source_ip")
+            # Incomplete identities cannot safely be correlated.
+            if not isinstance(user, str) or not user.strip() or not isinstance(ip, str) or not ip.strip():
+                continue
+            key = (user.strip().casefold(), ip.strip().casefold())
+            q = failures[key]
+            while q and now - q[0] > dt.timedelta(minutes=10):
+                q.popleft()
         if code == 4625:
             q.append(now)
             if len(q) == 5:
@@ -77,3 +83,4 @@ def main():
     print(f'Analyzed {len(events)} events; generated {len(alerts)} alerts.')
 if __name__ == "__main__":
     main()
+

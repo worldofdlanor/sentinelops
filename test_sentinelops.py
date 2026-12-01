@@ -19,6 +19,21 @@ class DetectionTests(unittest.TestCase):
         self.assertEqual(detect(sample()), detect(list(reversed(sample()))))
     def test_non_privileged_change(self):
         self.assertEqual(detect([e for e in sample() if e.get("privileged") is False]), [])
+    def test_incomplete_identity_not_correlated(self):
+        events = [dict(id=str(i), timestamp="2026-01-01T00:00:00+00:00",
+                       event_id=4625, user="u") for i in range(5)]
+        events.append(dict(id="success", timestamp="2026-01-01T00:01:00+00:00",
+                           event_id=4624, user="u"))
+        self.assertEqual(detect(events), [])
+
+    def test_windows_account_case_insensitive(self):
+        events = [dict(id=str(i), timestamp="2026-01-01T00:00:00+00:00",
+                       event_id=4625, user="Alice" if i % 2 else "ALICE",
+                       source_ip="192.0.2.1") for i in range(5)]
+        events.append(dict(id="success", timestamp="2026-01-01T00:01:00+00:00",
+                           event_id=4624, user="alice", source_ip="192.0.2.1"))
+        self.assertEqual([a["rule"] for a in detect(events)], ["AUTH-001", "AUTH-002"])
+
     def test_duplicate_id_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/"dup.jsonl"
@@ -28,3 +43,4 @@ class DetectionTests(unittest.TestCase):
                 load_events(path)
 if __name__ == "__main__":
     unittest.main()
+
