@@ -3,6 +3,8 @@ import argparse
 import collections
 import datetime as dt
 import json
+import re
+from pathlib import PureWindowsPath
 from pathlib import Path
 
 RULES = {
@@ -12,6 +14,23 @@ RULES = {
     "IAM-001": ("Privileged group membership change", "T1098", "high"),
     "LOG-001": ("Audit log cleared", "T1070.001", "high"),
 }
+
+def encoded_powershell(command):
+    # Match the executable, not incidental mentions in another program's arguments.
+    tokens = re.findall(r'"[^"]*"|[^\s"]+', command)
+    if not tokens:
+        return False
+    executable = PureWindowsPath(tokens[0].strip('"')).name.casefold()
+    if executable not in {"powershell", "powershell.exe", "pwsh", "pwsh.exe"}:
+        return False
+    for token in tokens[1:]:
+        flag = token.strip('"').casefold()
+        if flag in {"-command", "-c", "-file", "-f", "--"}:
+            return False
+        if flag in {"-enc", "-encodedcommand", "-e"}:
+            return True
+    return False
+
 
 def detect(events):
     failures = collections.defaultdict(collections.deque)
@@ -48,8 +67,8 @@ def detect(events):
                 emit("AUTH-002", e)
             q.clear()
         elif code == 4688:
-            cmd = e.get("command_line", "").lower()
-            if ("powershell" in cmd or "pwsh" in cmd) and any(x in cmd.split() for x in ("-enc", "-encodedcommand", "-e")):
+            cmd = e.get("command_line")
+            if isinstance(cmd, str) and encoded_powershell(cmd):
                 emit("PROC-001", e)
         elif code in (4728, 4732, 4756) and e.get("privileged", False):
             emit("IAM-001", e)

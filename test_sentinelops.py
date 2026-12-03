@@ -34,6 +34,26 @@ class DetectionTests(unittest.TestCase):
                            event_id=4624, user="alice", source_ip="192.0.2.1"))
         self.assertEqual([a["rule"] for a in detect(events)], ["AUTH-001", "AUTH-002"])
 
+    def test_process_missing_command(self):
+        for command in (None, 42, ""):
+            with self.subTest(command=command):
+                self.assertEqual(detect([dict(id="p", timestamp="2026-01-01T00:00:00+00:00",
+                                             event_id=4688, command_line=command)]), [])
+
+    def test_process_executable_matching(self):
+        for command, expected in (
+            ('"C:\\Program Files\\PowerShell\\7\\pwsh.exe" -ENC DEMO', True),
+            ('powershell.exe -EncodedCommand DEMO', True),
+            ('echo powershell.exe -enc DEMO', False),
+            ('notpowershell.exe -enc DEMO', False),
+            ('powershell.exe -Command echo -enc', False),
+            ('pwsh.exe -File example.ps1 -enc', False),
+        ):
+            with self.subTest(command=command):
+                alerts = detect([dict(id="p", timestamp="2026-01-01T00:00:00+00:00",
+                                      event_id=4688, command_line=command)])
+                self.assertEqual(bool(alerts), expected)
+
     def test_duplicate_id_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/"dup.jsonl"

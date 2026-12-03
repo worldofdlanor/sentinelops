@@ -28,7 +28,7 @@ flowchart LR
 |---|---|---|
 | AUTH-001 | Five failures from the same user/IP within ten minutes | T1110 |
 | AUTH-002 | Successful logon following those failures | T1110 |
-| PROC-001 | Encoded PowerShell command flag | T1059.001 |
+| PROC-001 | Encoded PowerShell startup flag | T1059.001 |
 | IAM-001 | Privileged group membership change | T1098 |
 | LOG-001 | Audit log clearing | T1070.001 |
 
@@ -38,6 +38,8 @@ flowchart LR
 - Use a rolling ten-minute window instead of counting every failure in the file.
 - Sort events by timestamp before evaluating rules to handle out-of-order input.
 - Keep rule IDs stable so an analyst can trace findings back to the detection logic.
+
+PROC-001 matches the executable name and recognized encoding flags before a command or script argument. Missing command-line data is ignored. This is a limited heuristic, not a complete Windows command-line parser; aliases, wrappers and other flag forms may require additional coverage.
 
 ## Investigation workflow
 
@@ -54,7 +56,7 @@ The demo generates five failed logons for the same account and source IP, follow
 | Synthetic input events | 41 |
 | Alerts generated | 5 |
 | Severity breakdown | 4 high, 1 medium |
-| Automated unit tests | 6 passed |
+| Automated unit tests | Run the suite locally |
 
 The tests cover normal activity, time windows, event ordering, privileged group filtering and duplicate event IDs. See `report.json` for the actual demo output.
 
@@ -72,7 +74,7 @@ Development note: AI-assisted implementation. Results are reproducible using the
 
 Run `python workbench.py` and open http://127.0.0.1:8765. The browser interface supports severity and disposition filtering, evidence correlation, JSONL imports, analyst notes and JSON report exports. Dispositions are stored locally in SQLite and keyed by dataset fingerprint and rule match. Resolving an alert requires a note. Use synthetic or authorized data only. The server is single-user and loopback-only, not a public deployment. No live AI or cloud integration yet.
 
-Run `python -m unittest -v` to reproduce the 13 passing local tests, including the HTTP and case persistence tests.
+Run `python -m unittest -v` to reproduce the local tests, including the HTTP and case persistence tests.
 
 ## Browser demonstration
 
