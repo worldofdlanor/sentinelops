@@ -72,7 +72,17 @@ class Desk:
             if a is None: raise KeyError(key)
             trigger=next(e for e in self.events if e["id"]==a["event_id"])
             time=dt.datetime.fromisoformat(trigger["timestamp"])
-            related=[e for e in self.events if e.get("user")==trigger.get("user") and e.get("source_ip")==trigger.get("source_ip") and abs((dt.datetime.fromisoformat(e["timestamp"])-time).total_seconds())<=600]
+            def identity(event):
+                user, ip = event.get("user"), event.get("source_ip")
+                if not isinstance(user, str) or not user.strip() or not isinstance(ip, str) or not ip.strip():
+                    return None
+                return user.strip().casefold(), ip.strip().casefold()
+            target = identity(trigger)
+            related = [trigger] if target is None else [
+                e for e in self.events if identity(e) == target
+                and abs((dt.datetime.fromisoformat(e["timestamp"]) - time).total_seconds()) <= 600
+            ]
+            related.sort(key=lambda e: (dt.datetime.fromisoformat(e["timestamp"]), e["id"]))
             return {"trigger":trigger,"related":related[:100],"count":len(related)}
     def save(self,b):
         state,note=b.get("state"),b.get("note")
