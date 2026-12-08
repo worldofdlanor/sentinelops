@@ -70,7 +70,7 @@ def detect(events):
             cmd = e.get("command_line")
             if isinstance(cmd, str) and encoded_powershell(cmd):
                 emit("PROC-001", e)
-        elif code in (4728, 4732, 4756) and e.get("privileged", False):
+        elif code in (4728, 4732, 4756) and e.get("privileged") is True:
             emit("IAM-001", e)
         elif code == 1102:
             emit("LOG-001", e)
@@ -82,6 +82,14 @@ def load_events(path):
     for e in events:
         if not isinstance(e, dict) or not {"id","timestamp","event_id"} <= e.keys():
             raise ValueError("Each event requires id, timestamp and event_id")
+        if not isinstance(e["id"], str) or not e["id"].strip():
+            raise ValueError("Event id must be a non-empty string")
+        if type(e["event_id"]) is not int:
+            raise ValueError("Event event_id must be an integer")
+        if "privileged" in e and type(e["privileged"]) is not bool:
+            raise ValueError("Event privileged flag must be a boolean")
+        if not isinstance(e["timestamp"], str):
+            raise ValueError("Event timestamp must be an ISO 8601 string")
         stamp = dt.datetime.fromisoformat(e["timestamp"])
         if stamp.tzinfo is None or e["id"] in ids:
             raise ValueError("Events require timezone-aware timestamps and unique IDs")
