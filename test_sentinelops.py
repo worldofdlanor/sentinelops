@@ -54,6 +54,35 @@ class DetectionTests(unittest.TestCase):
                                       event_id=4688, command_line=command)])
                 self.assertEqual(bool(alerts), expected)
 
+    def test_privilege_flag_requires_literal_true(self):
+        for code in (4728, 4732, 4756):
+            for flag in (True, False, "true", "false", 1, 0, None, [], {}):
+                with self.subTest(code=code, flag=flag):
+                    event = dict(id="group", timestamp="2026-01-01T00:00:00+00:00",
+                                 event_id=code, privileged=flag)
+                    self.assertEqual([a["rule"] for a in detect([event])],
+                                     ["IAM-001"] if flag is True else [])
+
+    def test_cli_rejects_malformed_event_fields(self):
+        base = dict(id="group", timestamp="2026-01-01T00:00:00+00:00",
+                    event_id=4728, privileged=True)
+        invalid = {
+            "id": ("", " ", None, 1, []),
+            "event_id": ("4728", 4728.0, True, None),
+            "timestamp": (None, 42, "not-a-date", "2026-01-01T00:00:00"),
+            "privileged": ("false", "true", 1, 0, None),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "event.jsonl"
+            for field, values in invalid.items():
+                for value in values:
+                    with self.subTest(field=field, value=value):
+                        path.write_text(json.dumps(dict(base, **{field: value})) + "\n")
+                        with self.assertRaises(ValueError):
+                            load_events(path)
+            path.write_text(json.dumps(base) + "\n")
+            self.assertEqual(load_events(path), [base])
+
     def test_duplicate_id_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/"dup.jsonl"
