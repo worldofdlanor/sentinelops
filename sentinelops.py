@@ -70,7 +70,7 @@ def detect(events):
             cmd = e.get("command_line")
             if isinstance(cmd, str) and encoded_powershell(cmd):
                 emit("PROC-001", e)
-        elif code in (4728, 4732, 4756) and e.get("privileged", False):
+        elif code in (4728, 4732, 4756) and e.get("privileged") is True:
             emit("IAM-001", e)
         elif code == 1102:
             emit("LOG-001", e)
